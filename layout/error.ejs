@@ -1,0 +1,22 @@
+<%
+const terminalErrorStatus = page.status || 500;
+const terminalErrorTitleKey = terminalErrorStatus === 404
+    ? 'page.error.not_found.title'
+    : (terminalErrorStatus >= 500 ? 'page.error.server.title' : 'page.error.title');
+const terminalErrorDetailKey = terminalErrorStatus === 404
+    ? 'page.error.not_found.detail'
+    : (terminalErrorStatus >= 500 ? 'page.error.server.detail' : '');
+const terminalErrorTitle = __(terminalErrorTitleKey);
+const terminalErrorDetail = terminalErrorDetailKey ? __(terminalErrorDetailKey) : '';
+%><article class="post">
+    <header>
+        <h1 class="post-title"><%= terminalErrorStatus %></h1>
+    </header>
+    <div class="post-content">
+        <h2 data-i18n="<%= terminalErrorTitleKey %>"><%= terminalErrorTitle %></h2>
+        <% if (terminalErrorDetail) { %>
+        <p data-i18n="<%= terminalErrorDetailKey %>"><%= terminalErrorDetail %></p>
+        <% } %>
+    </div>
+    <a data-pjax class="button inline" href="<%= url_for('/') %>" data-i18n="page.error.back"><%= __('page.error.back') %></a>
+</article>

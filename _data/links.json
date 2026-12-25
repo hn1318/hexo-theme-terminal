@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "name": "Ecosystem",
+      "links": [
+        {
+          "name": "Hexo",
+          "url": "https://hexo.io/",
+          "logo": "/images/demo/link-hexo.svg",
+          "description": "Fast, simple & powerful blog framework"
+        },
+        {
+          "name": "Halo",
+          "url": "https://halo.run/",
+          "logo": "/images/demo/link-halo.svg",
+          "description": "Open source website building tool"
+        },
+        {
+          "name": "Terminal-EZ",
+          "url": "https://github.com/Erzbir/halo-theme-terminal",
+          "logo": "/images/demo/link-terminal.svg",
+          "description": "The original Halo theme this Hexo port is based on"
+        },
+        {
+          "name": "Hugo Terminal",
+          "url": "https://github.com/panr/hugo-theme-terminal",
+          "logo": "/images/demo/link-hugo.svg",
+          "description": "A simple, retro theme for Hugo"
+        }
+      ]
+    }
+  ]
+}

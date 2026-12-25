@@ -1,0 +1,47 @@
+<%
+const terminalIndexConfig = theme.index_page || {};
+const terminalNoticeTitle = terminalIndexConfig.notice_title || '';
+const terminalNoticeContent = terminalIndexConfig.notice_content || '';
+%><% if (terminalNoticeTitle && terminalNoticeContent) { %>
+<section class="index-content framed">
+    <h1 class="typed-text"><%= terminalNoticeTitle %></h1>
+    <div><%- terminalNoticeContent %></div>
+</section>
+<% } %>
+<% if (terminalIndexConfig.show_sns) { %>
+<section id="sns">
+    <%- partial('_partial/sns') %>
+</section>
+<% } %>
+<section class="posts">
+    <% page.posts.forEach(function (post) { %>
+    <article class="post on-list">
+        <header>
+            <h2 class="post-title">
+                <% if (post.sticky && terminalIndexConfig.show_pin) { %>
+                <span class="pin <%= terminalIndexConfig.pin_pos || '' %>">
+                    <svg class="icon-regular" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M5 2h14a1 1 0 0 1 1 1v19.143a.5.5 0 0 1-.766.424L12 18.03l-7.234 4.536A.5.5 0 0 1 4 22.143V3a1 1 0 0 1 1-1m13 2H6v15.432l6-3.761l6 3.761z"/>
+                    </svg>
+                    <svg class="icon-pixel" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M18 2H6v2h12v16h-2v-2h-2v-2h-4v2H8v2H6V2H4v20h4v-2h2v-2h4v2h2v2h4V2z"/>
+                    </svg>
+                </span>
+                <% } %>
+                <a data-pjax href="<%= url_for(post.path) %>"><%= post.title %></a>
+            </h2>
+            <div class="post-meta">
+                <time class="post-date"><%= terminal_date(post.date) %></time>
+                <span class="post-author"><%= terminal_author(post) %></span><%- partial('_partial/tag-list', { post: post, show: terminalIndexConfig.show_tags }) %>
+            </div>
+        </header>
+        <div class="post-excerpt">
+            <span><%= terminal_excerpt(post) %></span>
+        </div>
+        <div>
+            <a data-pjax class="read-more button inline" href="<%= url_for(post.path) %>"><span data-i18n="page.post.more"><%= __('page.post.more') %></span> &gt;</a>
+        </div>
+    </article>
+    <% }); %>
+</section>
+<%- partial('_partial/pagination') %>

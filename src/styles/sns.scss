@@ -1,0 +1,32 @@
+.sns-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--size-theme-font);
+  flex-wrap: wrap;
+  padding: calc(var(--size-theme-font) * 0.75) 0;
+  font-size: inherit;
+
+  .sns-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-theme-text);
+    text-decoration: none;
+
+    svg {
+      width: calc(var(--size-theme-font) * 1.2);
+      height: calc(var(--size-theme-font) * 1.2);
+    }
+
+    span {
+      height: calc(var(--size-theme-font) * 1.2);
+    }
+  }
+
+  .divider {
+    color: var(--color-theme-text);
+    font-weight: 300;
+    user-select: none;
+  }
+}

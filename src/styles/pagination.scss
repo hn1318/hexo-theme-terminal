@@ -1,0 +1,116 @@
+@use "variables" as *;
+
+.pagination {
+  margin-top: calc(var(--size-theme-font) * 0.625);
+
+  &-title {
+    display: flex;
+    position: relative;
+    text-align: center;
+    margin: calc(var(--size-theme-font) * 0.625) 0;
+
+    hr {
+      position: absolute;
+      background-color: var(--color-theme-accent-muted);
+      left: 0;
+      right: 0;
+      width: 100%;
+      margin-top: calc(var(--size-theme-font) * 0.9375);
+      z-index: 0;
+    }
+
+    &-h {
+      text-align: center;
+      margin: 0 auto;
+      padding: calc(var(--size-theme-font) * 0.3125) calc(var(--size-theme-font) * 0.625);
+      background: var(--color-theme-background);
+      color: var(--color-theme-text-muted);
+      font-size: calc(var(--size-theme-font) * 0.8);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      z-index: 1;
+    }
+  }
+
+  &-buttons {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: calc(var(--size-theme-font) * 1.25);
+
+    @media (min-width: $phone-min-width) {
+      flex-direction: row;
+    }
+
+    @media (max-width: $phone-max-width) {
+      flex-direction: column;
+      gap: calc(var(--size-theme-font) * 0.9375);
+    }
+
+    span {
+      display: flex;
+
+      @media (min-width: $phone-min-width) {
+        &:first-child {
+          margin-right: auto;
+        }
+        &:last-child {
+          margin-left: auto;
+        }
+      }
+
+      @media (max-width: $phone-max-width) {
+        width: 100%;
+      }
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--color-theme-text);
+
+      @media (max-width: $phone-max-width) {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    .button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: inherit;
+      padding: 0;
+      appearance: none;
+    }
+
+    &:has(span:only-child) {
+      justify-content: center;
+    }
+  }
+
+  .button-text {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .next .button-icon {
+    margin-left: calc(var(--size-theme-font) * 0.5);
+  }
+
+  .prev .button-icon {
+    margin-right: calc(var(--size-theme-font) * 0.5);
+  }
+}
+
+@media print {
+  .pagination {
+    display: none;
+  }
+}

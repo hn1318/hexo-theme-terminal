@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "hello-terminal",
+      "content": "终于把 **Terminal-EZ** 移植到 Hexo 了。\n\n保留了原来的配色、像素风格、页头按钮、目录和 PJAX，同时把 Halo 的插件页面改成了 Hexo 数据文件驱动。\n\n> 在 `source/_data/` 下覆盖同名数据文件即可替换这些示例内容。",
+      "releaseTime": "2026-12-24T20:00:00+08:00",
+      "author": "JLHan",
+      "media": [
+        {
+          "type": "PHOTO",
+          "url": "/images/demo/moment-1.svg"
+        },
+        {
+          "type": "PHOTO",
+          "url": "/images/demo/moment-2.svg"
+        }
+      ],
+      "stats": {
+        "upvote": 12,
+        "approvedComment": 3
+      }
+    },
+    {
+      "id": "pixel-mode",
+      "content": "点击页头的像素按钮，可以一键切换到 **Fusion Pixel** 字体与像素图标。\n\n访客的偏好会按配置的 TTL 保存在浏览器里。",
+      "releaseTime": "2026-12-22T15:20:00+08:00",
+      "author": "JLHan",
+      "media": [
+        {
+          "type": "PHOTO",
+          "url": "/images/demo/moment-3.svg"
+        }
+      ],
+      "stats": {
+        "upvote": 8,
+        "approvedComment": 1
+      }
+    },
+    {
+      "id": "color-schemes",
+      "content": "内置 `day`、`night`、`blood`、`matrix`、`ink`、`paper` 等 12 套配色，也可以在配置里添加自己的方案。\n\n打开页头的调色盘按钮就能实时切换。",
+      "releaseTime": "2026-12-18T09:10:00+08:00",
+      "author": "JLHan",
+      "media": [
+        {
+          "type": "PHOTO",
+          "url": "/images/demo/moment-4.svg"
+        },
+        {
+          "type": "PHOTO",
+          "url": "/images/demo/moment-5.svg"
+        },
+        {
+          "type": "PHOTO",
+          "url": "/images/demo/moment-6.svg"
+        }
+      ],
+      "stats": {
+        "upvote": 21,
+        "approvedComment": 5
+      }
+    }
+  ]
+}

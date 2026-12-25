@@ -1,0 +1,99 @@
+@use "variables" as *;
+
+// -----------------------------------------------------------------------------
+// PJAX navigation feedback
+// -----------------------------------------------------------------------------
+
+#pjax-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  height: calc(var(--size-theme-font) * 0.125);
+  min-height: 2px;
+  background: var(--color-theme-accent);
+  box-shadow: 0 0 calc(var(--size-theme-font) * 0.5) var(--color-theme-accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+#pjax-progress.is-loading {
+  opacity: 1;
+  transform: scaleX(0.35);
+  transition: transform 8s cubic-bezier(0.08, 0.6, 0.2, 1), opacity 0.12s ease;
+}
+
+#pjax-progress.is-done {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 0.16s ease-out, opacity 0.1s ease;
+}
+
+#pjax-progress.is-hidden {
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity 0.22s ease;
+}
+
+html.is-pjax-loading main.content {
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+main.content {
+  transition: opacity 0.2s ease;
+}
+
+main.content.pjax-entering {
+  animation: terminal-pjax-enter 0.32s ease both;
+}
+
+@keyframes terminal-pjax-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Keep fixed-position TOC from flickering while the page slides in.
+main.content.pjax-entering #toc {
+  animation: terminal-pjax-fade 0.32s ease both;
+}
+
+@keyframes terminal-pjax-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pjax-progress,
+  #pjax-progress.is-loading,
+  #pjax-progress.is-done,
+  #pjax-progress.is-hidden {
+    transition: none;
+  }
+
+  main.content,
+  html.is-pjax-loading main.content {
+    transition: none;
+  }
+
+  main.content.pjax-entering,
+  main.content.pjax-entering #toc {
+    animation: none;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "title": "Terminal for Hexo",
+      "slug": "terminal-for-hexo",
+      "summary": "A complete Hexo port of the Halo theme Terminal-EZ, keeping its retro terminal look, color schemes, pixel mode and plugin pages.",
+      "cover": "/images/demo/portfolio-terminal.svg",
+      "featured": true,
+      "platform": "github",
+      "type": "open_source",
+      "tags": ["Hexo", "Theme", "Terminal"],
+      "techStacks": ["EJS", "SCSS", "JavaScript"],
+      "repoUrl": "https://github.com/Erzbir/halo-theme-terminal",
+      "demoUrl": "",
+      "docsUrl": "https://hexo.io/docs/",
+      "content": "## What is inside\n\n- All Halo templates ported to Hexo EJS layouts\n- Original SCSS, fonts and interaction scripts preserved\n- Color scheme picker, appearance toggle, pixel mode and TOC\n- Data-driven pages for links, friends, moments and portfolio\n\n## Build\n\n```bash\nnpm install\nnpm run build\n```\n\nThe compiled assets are written to `source/assets/dist/`."
+    },
+    {
+      "title": "CampusTao",
+      "slug": "campus-tao",
+      "summary": "A campus second-hand book exchange platform built with Vue 3 and Vite, with a lightweight Go API.",
+      "cover": "/images/demo/portfolio-campus.svg",
+      "featured": true,
+      "platform": "website",
+      "type": "personal",
+      "tags": ["Vue", "Campus"],
+      "techStacks": ["Vue 3", "Vite", "Go"],
+      "repoUrl": "",
+      "demoUrl": "https://example.com/campus-tao",
+      "docsUrl": "",
+      "content": "## Background\n\nCampusTao helps students list, search and trade second-hand textbooks on campus.\n\n## Highlights\n\n- Book listing and detail pages\n- User preferences and password reset flows\n- Consent-aware analytics integration\n- Responsive mobile-first interface"
+    },
+    {
+      "title": "Dotfiles",
+      "slug": "dotfiles",
+      "summary": "Personal shell, editor and terminal configuration collected over the years.",
+      "cover": "/images/demo/portfolio-dotfiles.svg",
+      "featured": false,
+      "platform": "github",
+      "type": "tool",
+      "tags": ["CLI", "Config"],
+      "techStacks": ["Zsh", "Neovim", "Tmux"],
+      "repoUrl": "https://github.com/",
+      "demoUrl": "",
+      "docsUrl": "",
+      "content": "## Philosophy\n\nKeep configuration small, readable and easy to rebuild on a new machine.\n\n```sh\ngit clone <repo> ~/.dotfiles\ncd ~/.dotfiles && ./install.sh\n```"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+@use "variables" as *;
+
+// -----------------------------------------------------------------------------
+// Code blocks
+// -----------------------------------------------------------------------------
+
+.post-body .highlight,
+.post-body .code-block {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: calc(var(--size-theme-font) * 1.25) 0;
+  border: none;
+  border-radius: var(--radius-theme-border);
+  background: var(--color-theme-surface);
+  overflow: hidden;
+}
+
+.post-body figure.highlight {
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.post-body .highlight table {
+  display: table;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: none;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.post-body .highlight table,
+.post-body .highlight tbody,
+.post-body .highlight tr,
+.post-body .highlight th,
+.post-body .highlight td {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  vertical-align: top;
+}
+
+// 兼容 Hexo 行号输出：即使站点重新开启 line_number，也不显示行号列
+.post-body .highlight .gutter {
+  display: none;
+}
+
+.post-body .highlight td.code {
+  width: 100%;
+  max-width: 0;
+}
+
+.post-body .highlight pre,
+.post-body .code-block pre {
+  margin: 0;
+  padding: calc(var(--size-theme-font) * 0.875) calc(var(--size-theme-font) * 1);
+  border: none;
+  border-radius: 0;
+  background: transparent !important;
+  color: var(--color-theme-text);
+  font-family: inherit !important;
+  font-size: calc(var(--size-theme-font) * 0.92) !important;
+  line-height: 1.65;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  tab-size: 4;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post-body .highlight pre code,
+.post-body .code-block pre code {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent !important;
+  font-size: 1em;
+  color: inherit;
+  white-space: inherit;
+}
+
+// Slim toolbar with language label and copy action
+.code-block-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--size-theme-font) * 0.5);
+  padding: calc(var(--size-theme-font) * 0.25) calc(var(--size-theme-font) * 0.625);
+  background: var(--color-theme-surface-strong);
+  border-bottom: calc(var(--width-theme-border) / 2) solid var(--color-theme-border-muted);
+  color: var(--color-theme-text-muted);
+  font-size: calc(var(--size-theme-font) * 0.75);
+  line-height: 1.4;
+  user-select: none;
+}
+
+.code-block-lang {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.post-body .code-copy-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--size-theme-font) * 0.25);
+  flex: 0 0 auto;
+  margin: 0;
+  padding: calc(var(--size-theme-font) * 0.0625) calc(var(--size-theme-font) * 0.5);
+  background: transparent;
+  color: var(--color-theme-text-muted);
+  border: calc(var(--width-theme-border) / 2) solid var(--color-theme-border-muted);
+  border-radius: var(--radius-theme-border);
+  font: inherit;
+  font-size: 1em;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.15s linear, border-color 0.15s linear;
+}
+
+.post-body .code-copy-btn:hover,
+.post-body .code-copy-btn:focus-visible {
+  color: var(--color-theme-text-accent);
+  border-color: var(--color-theme-border-accent);
+}
+
+.post-body .code-copy-btn.is-copied {
+  color: var(--color-theme-accent);
+  border-color: var(--color-theme-accent);
+}
+
+.post-body .code-copy-btn.is-failed {
+  color: var(--color-theme-border-emphasis);
+  border-color: var(--color-theme-border-emphasis);
+}
+
+.code-copy-btn svg {
+  display: inline-block;
+  width: calc(var(--size-theme-font) * 0.875);
+  height: calc(var(--size-theme-font) * 0.875);
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.code-copy-btn .code-copy-check {
+  display: none;
+}
+
+.code-copy-btn.is-copied .code-copy-check {
+  display: inline-block;
+}
+
+.code-copy-btn.is-copied .code-copy-glyph {
+  display: none;
+}
+
+// Nicer thin scrollbar inside code blocks
+.post-body .highlight pre::-webkit-scrollbar,
+.post-body .code-block pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.post-body .highlight pre::-webkit-scrollbar-thumb,
+.post-body .code-block pre::-webkit-scrollbar-thumb {
+  background: var(--color-theme-scrollbar);
+  border-radius: 6px;
+}
+
+@media (max-width: $phone-max-width) {
+  .post-body .highlight pre,
+  .post-body .code-block pre {
+    padding: calc(var(--size-theme-font) * 0.75) calc(var(--size-theme-font) * 0.75);
+    font-size: calc(var(--size-theme-font) * 0.85) !important;
+  }
+
+  .code-block-toolbar {
+    padding: calc(var(--size-theme-font) * 0.1875) calc(var(--size-theme-font) * 0.5);
+  }
+}

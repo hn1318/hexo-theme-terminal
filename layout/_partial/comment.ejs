@@ -1,0 +1,16 @@
+<%
+const terminalCommentKind = typeof kind !== 'undefined' ? kind : 'post';
+const terminalCommentName = typeof name !== 'undefined' ? name : '';
+const terminalCommentPage = typeof page !== 'undefined' ? page : null;
+const terminalCommentEnabled = terminal_comments_enabled(terminalCommentPage, terminalCommentKind);
+const terminalCommentBody = terminalCommentEnabled
+    ? terminal_comment_html(terminalCommentPage, terminalCommentKind, terminalCommentName)
+    : '';
+%><% if (terminalCommentEnabled && terminalCommentBody) { %>
+<section class="comment"
+         data-comment-kind="<%= terminalCommentKind %>"
+         <% if (terminalCommentName) { %>data-comment-name="<%= terminalCommentName %>"<% } %>>
+    <h2 data-i18n="page.post.comment"><%= __('page.post.comment') %></h2>
+    <%- terminalCommentBody %>
+</section>
+<% } %>

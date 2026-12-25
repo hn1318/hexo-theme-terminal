@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "title": "Terminal-EZ 3.0.0 发布：更自由的配色与字体设置",
+      "postLink": "https://github.com/Erzbir/halo-theme-terminal/releases",
+      "author": "Erzbir",
+      "authorUrl": "https://erzbir.com",
+      "description": "支持自定义配色方案、高级字体配置、页头自定义按钮与新的目录交互。",
+      "pubDate": "2026-12-24T09:30:00+08:00"
+    },
+    {
+      "title": "Writing a tiny static site generator",
+      "postLink": "https://hexo.io/docs/",
+      "author": "Hexo",
+      "authorUrl": "https://hexo.io/",
+      "description": "A practical walkthrough of markdown rendering, layouts and generators.",
+      "pubDate": "2026-12-24T08:00:00+08:00"
+    },
+    {
+      "title": "为什么终端美学经久不衰",
+      "postLink": "https://github.com/panr/hugo-theme-terminal",
+      "author": "panr",
+      "authorUrl": "https://github.com/panr",
+      "description": "等宽字体、低饱和配色与清晰的层级，让内容重新成为界面的主角。",
+      "pubDate": "2026-12-20T21:15:00+08:00"
+    },
+    {
+      "title": "Designing calm interfaces for reading",
+      "postLink": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      "author": "MDN",
+      "authorUrl": "https://developer.mozilla.org/",
+      "description": "Notes on contrast, rhythm and responsive typography for long-form content.",
+      "pubDate": "2026-12-18T11:45:00+08:00"
+    }
+  ]
+}

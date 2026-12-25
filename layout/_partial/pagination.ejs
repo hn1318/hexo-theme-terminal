@@ -1,0 +1,21 @@
+<% if (page.prev || page.next) { %>
+<nav class="pagination">
+    <div class="pagination-buttons">
+        <% if (page.prev) { %>
+        <span>
+            <a data-pjax href="<%= url_for(page.prev_link || '/') %>"
+               class="button prev inline">
+                <span class="button-text">&lt; <span data-i18n="page.pagination.prev"><%= __('page.pagination.prev') %></span></span>
+            </a>
+        </span>
+        <% } %>
+        <% if (page.next) { %>
+        <span>
+            <a data-pjax href="<%= url_for(page.next_link) %>" class="button inline next">
+                <span class="button-text"><span data-i18n="page.pagination.next"><%= __('page.pagination.next') %></span> &gt;</span>
+            </a>
+        </span>
+        <% } %>
+    </div>
+</nav>
+<% } %>

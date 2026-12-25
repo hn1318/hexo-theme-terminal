@@ -1,0 +1,281 @@
+# =============================================================================
+# Hexo Theme Terminal (ported from Halo theme Terminal-EZ 3.0.0)
+# 配置项尽量保持与原 Halo 主题 settings.yaml 一一对应，并补充 Hexo 侧扩展项。
+# =============================================================================
+
+# 站点图标（Hexo 扩展）。留空则不输出 favicon 链接。
+favicon: "/favicon.svg"
+
+# -----------------------------------------------------------------------------
+# 通用设置 (Halo: general)
+# -----------------------------------------------------------------------------
+general:
+  # 时间格式。Hexo 使用 Moment.js 格式；同时兼容 Halo 的 Java 风格写法。
+  # 常用值：YYYY-MM-DD / YYYY-MM-DD HH:mm:ss / YYYY-MM-DDTHH:mm:ssZ
+  time_style: "YYYY-MM-DD"
+  # 当 time_style 为 custom 时使用
+  custom_time_style: "YYYY-MM-DD HH:mm:ss"
+  # 访客偏好有效期（小时）。0 表示永久保存。
+  prefer_ttl: 24
+  # 启用 PJAX 局部刷新（可能与部分第三方脚本不兼容）
+  pjax_enable: true
+
+# -----------------------------------------------------------------------------
+# 页头 (Halo: header)
+# -----------------------------------------------------------------------------
+header:
+  # 左上角 Logo 文本，留空使用站点标题
+  logo: ""
+  # 数组顺序即页头按钮顺序。内置按钮：search / language / color_scheme / appearance / pixel_style
+  # 自定义按钮示例：
+  #   - value: custom
+  #     options:
+  #       name: 回到顶部
+  #       onclick: "window.scrollTo({ top: 0, behavior: 'smooth' });"
+  #       iconify: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4l8 8h-5v8H9v-8H4z"/></svg>'
+  #       pixel_iconify: ""
+  buttons:
+    - value: search
+    - value: language
+    - value: color_scheme
+    - value: appearance
+    - value: pixel_style
+
+# 导航菜单。支持对象写法，也支持带 children 的数组写法。
+# 带 children 的项会渲染成 Halo 风格的悬停下拉菜单。
+menu:
+  Home: /
+  Archives: /archives/
+  Categories: /categories/
+  Tags: /tags/
+  Friends: /friends/
+  Links: /links/
+  Moments: /moments/
+  Portfolio: /portfolio/
+
+# -----------------------------------------------------------------------------
+# 字体与排版 (Halo: typography)
+# -----------------------------------------------------------------------------
+typography:
+  # system-ui / JetBrains Mono / Hack / Fira Code
+  default_font: "JetBrains Mono"
+  custom_font_enable: false
+  # 每项：family_name, postscript_name, file, format, advanced 及高级属性
+  custom_fonts: []
+  font_size: ""
+  line_height: ""
+  post_paragraph_spacing: ""
+
+# -----------------------------------------------------------------------------
+# 布局 (Halo: layout)
+# -----------------------------------------------------------------------------
+layout:
+  fullscreen_layout: false
+  table_full_width: false
+  max_width: ""
+  content_padding: ""
+  media_max_width: ""
+
+# -----------------------------------------------------------------------------
+# 配色 (Halo: color_scheme)
+# -----------------------------------------------------------------------------
+color_scheme:
+  default_appearance: "system"
+  light_color_scheme: "day"
+  custom_light_scheme: ""
+  dark_color_scheme: "night"
+  custom_dark_scheme: ""
+  # 自定义配色示例：
+  #   - id: ocean
+  #     background: "#0b1d2a"
+  #     text: "#cfe8ff"
+  #     accent: "#4fb3ff"
+  #     advanced: false
+  custom_color_schemes: []
+
+# -----------------------------------------------------------------------------
+# 全局样式 (Halo: global_style)
+# -----------------------------------------------------------------------------
+global_style:
+  pixel_style: false
+  list_style: ""
+  border_style: ""
+  border_width: ""
+  table_border_style: ""
+  table_border_width: ""
+  title_divider_style: ""
+  post_meta_divider: ""
+
+# -----------------------------------------------------------------------------
+# 社交资料 (Halo: sns)
+# -----------------------------------------------------------------------------
+sns:
+  rss: false
+  # 示例：
+  #   - name: GitHub
+  #     url: https://github.com/your-name
+  #     iconify: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="..."/></svg>'
+  #     pixel_iconify: ""
+  social_media: []
+
+# -----------------------------------------------------------------------------
+# 高级设置 (Halo: advanced)
+# -----------------------------------------------------------------------------
+advanced:
+  custom: ""
+
+# -----------------------------------------------------------------------------
+# 首页 (Halo: index_page)
+# -----------------------------------------------------------------------------
+index_page:
+  notice_title: "Hushed Jade Light."
+  notice_content: "万籁俱寂，唯光温柔 -- 欢迎光临小站"
+  show_sns: true
+  show_tags: true
+  show_pin: true
+  pin_pos: "left"
+  # Hexo 扩展：无摘要时自动截取的正文字符数
+  excerpt_length: 200
+
+# -----------------------------------------------------------------------------
+# 文章页 (Halo: post_page)
+# -----------------------------------------------------------------------------
+post_page:
+  show_tags: true
+  show_toc: true
+  toc_default_open: "auto"
+
+# -----------------------------------------------------------------------------
+# 归档页 (Halo: archives_page)
+# -----------------------------------------------------------------------------
+archives_page:
+  title: ""
+  show_tags: false
+  pagination: true
+  # first / open / close
+  collapsible: "open"
+
+# -----------------------------------------------------------------------------
+# 分类页 (Halo: categories_page)
+# -----------------------------------------------------------------------------
+categories_page:
+  title_s: ""
+  title: ""
+
+# -----------------------------------------------------------------------------
+# 标签页 (Halo: tags_page)
+# -----------------------------------------------------------------------------
+tags_page:
+  title_s: ""
+  title: ""
+
+# -----------------------------------------------------------------------------
+# 友链页 (Halo: links_page)
+# -----------------------------------------------------------------------------
+links_page:
+  title: ""
+  # Halo 的友链申请依赖服务端插件。Hexo 静态站点改为提交到可配置的表单端点；
+  # 留空或 enable: false 时不显示申请表单。
+  apply:
+    enable: false
+    # 例如 Formspree / 自建 Serverless 接口地址
+    action: ""
+    method: "POST"
+    success_message: ""
+    error_message: ""
+    # 可选：若提供验证码图片与刷新地址，则显示验证码输入框
+    captcha:
+      image_url: ""
+      refresh_url: ""
+      expire_seconds: 300
+
+# -----------------------------------------------------------------------------
+# 朋友圈 / 瞬间 / 作品集（Halo 插件页面的 Hexo 数据化配置）
+# -----------------------------------------------------------------------------
+friends_page:
+  per_page: 10
+
+moments_page:
+  per_page: 10
+  # 留空时使用浏览器 localStorage 本地点赞；填写接口地址后按 Halo 的
+  # POST /trackers/upvote 协议发送 JSON：{ group, plural, name }
+  upvote_api: ""
+
+portfolio_page:
+  per_page: 9
+  platform_labels:
+    github: "GitHub"
+    gitee: "Gitee"
+    gitlab: "GitLab"
+    website: "Website"
+  type_labels:
+    open_source: "Open Source"
+    personal: "Personal"
+    work: "Work"
+    tool: "Tool"
+
+# -----------------------------------------------------------------------------
+# 备案 (Halo: icp)
+# -----------------------------------------------------------------------------
+icp:
+  icp_text: "皖ICP备2026049123号-1"
+  icp_link: "https://beian.miit.gov.cn/"
+  icp_icon: "/images/beian.png"
+  filing_text: ""
+  filing_link: "https://www.beian.gov.cn/"
+
+# -----------------------------------------------------------------------------
+# Hexo 扩展：虚拟页面开关
+# 关闭后不再自动生成对应页面，可改用 source/ 下手动页面（front matter 指定 layout）。
+# -----------------------------------------------------------------------------
+virtual_pages:
+  categories: true
+  tags: true
+  links: true
+  friends: true
+  moments: true
+  portfolio: true
+  error: true
+
+# -----------------------------------------------------------------------------
+# Hexo 扩展：站内搜索（自动生成 search.json，并启用页头搜索弹窗）
+# -----------------------------------------------------------------------------
+search:
+  enable: true
+
+# -----------------------------------------------------------------------------
+# Hexo 扩展：评论（替代 Halo 评论插件）
+# provider 可选：giscus / utterances / waline / twikoo / disqus / custom
+# -----------------------------------------------------------------------------
+comments:
+  enable: false
+  provider: "giscus"
+  # 朋友圈的瞬间是否允许展开评论
+  moments: true
+  giscus:
+    repo: ""
+    repo_id: ""
+    category: ""
+    category_id: ""
+    mapping: "pathname"
+    reactions_enabled: 1
+    emit_metadata: 0
+    input_position: "top"
+    theme: "preferred_color_scheme"
+    lang: "en"
+  utterances:
+    repo: ""
+    issue_term: "pathname"
+    label: ""
+    theme: "preferred-color-scheme"
+  waline:
+    server_url: ""
+    path: ""
+    lang: ""
+    dark: "auto"
+  twikoo:
+    env_id: ""
+    lang: ""
+  disqus:
+    shortname: ""
+  custom_html: ""

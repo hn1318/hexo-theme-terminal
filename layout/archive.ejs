@@ -1,0 +1,52 @@
+<%
+const terminalArchivesConfig = theme.archives_page || {};
+const terminalArchivePosts = page.posts && typeof page.posts.toArray === 'function'
+    ? page.posts.toArray()
+    : Array.from(page.posts || []);
+const terminalArchiveCustomTitle = terminalArchivesConfig.title || '';
+let terminalArchiveSuffix = '';
+if (page.year) {
+    terminalArchiveSuffix += `: ${page.year}`;
+    if (page.month) terminalArchiveSuffix += `-${String(page.month).padStart(2, '0')}`;
+    if (page.day) terminalArchiveSuffix += `-${String(page.day).padStart(2, '0')}`;
+}
+const terminalArchiveGroups = [];
+const terminalArchiveGroupMap = new Map();
+terminalArchivePosts.forEach(function (post) {
+    const year = post.date.year();
+    if (!terminalArchiveGroupMap.has(year)) {
+        const group = { year: year, posts: [] };
+        terminalArchiveGroupMap.set(year, group);
+        terminalArchiveGroups.push(group);
+    }
+    terminalArchiveGroupMap.get(year).posts.push(post);
+});
+const terminalCollapsible = terminalArchivesConfig.collapsible || 'open';
+%><article class="post">
+    <header>
+        <h1 class="post-title"><% if (terminalArchiveCustomTitle) { %><%= terminalArchiveCustomTitle %><% } else { %><span data-i18n="page.archives.title"><%= __('page.archives.title') %></span><% } %><%= terminalArchiveSuffix %></h1>
+    </header>
+    <div class="archives">
+        <% terminalArchiveGroups.forEach(function (group, index) { %>
+        <% const open = terminalCollapsible === 'open' || (terminalCollapsible === 'first' && index === 0); %>
+        <details<% if (open) { %> open<% } %>>
+            <summary>
+                <h2><%= group.year %></h2>
+            </summary>
+            <ul>
+                <% group.posts.forEach(function (post) { %>
+                <li class="post-list">
+                    <div class="post-meta">
+                        <time class="post-time"><%= terminal_date(post.date) %></time>
+                        <a data-pjax href="<%= url_for(post.path) %>"><span class="post-list-title"><%= post.title %></span></a><%- partial('_partial/tag-list', { post: post, show: terminalArchivesConfig.show_tags }) %>
+                    </div>
+                </li>
+                <% }); %>
+            </ul>
+        </details>
+        <% }); %>
+    </div>
+</article>
+<% if (terminalArchivesConfig.pagination !== false) { %>
+<%- partial('_partial/pagination') %>
+<% } %>

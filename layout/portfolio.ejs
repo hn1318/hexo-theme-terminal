@@ -1,0 +1,78 @@
+<%
+const terminalProjectItems = (page.projects && page.projects.items) || [];
+%><article class="portfolio-page">
+    <header>
+        <h1 class="post-title" data-i18n="page.portfolio.title"><%= __('page.portfolio.title') %></h1>
+    </header>
+
+    <% if (terminalProjectItems.length) { %>
+    <section class="posts portfolio-list">
+        <% terminalProjectItems.forEach(function (project, iterStat) { %>
+        <article class="post on-list portfolio-item">
+            <% if (project.cover) { %>
+            <a data-pjax class="portfolio-card-cover" href="<%= url_for(project.path) %>">
+                <img src="<%= url_for(project.cover) %>" alt="<%= project.title %>"/>
+            </a>
+            <% } %>
+
+            <header>
+                <h2 class="post-title">
+                    <a data-pjax href="<%= url_for(project.path) %>"><%= project.title %></a>
+                </h2>
+                <% if (project.featured || project.platformLabel || project.typeLabel || project.tags.length || project.techStacks.length) { %>
+                <div class="post-meta portfolio-meta">
+                    <% if (project.featured || project.platformLabel || project.typeLabel || project.tags.length) { %>
+                    <span class="portfolio-meta-line">
+                        <% if (project.featured || project.platformLabel || project.typeLabel) { %>
+                        <span class="portfolio-meta-group">
+                            <% if (project.featured) { %><span data-i18n="page.portfolio.featured"><%= __('page.portfolio.featured') %></span><% } %>
+                            <% if (project.platformLabel) { %><span class="portfolio-card-label">[<%= project.platformLabel %>]</span><% } %>
+                            <% if (project.typeLabel) { %><span class="portfolio-card-label">[<%= project.typeLabel %>]</span><% } %>
+                        </span>
+                        <% } %>
+                        <% if (project.tags.length) { %>
+                        <span class="portfolio-meta-group post-tags portfolio-tags">
+                            <% project.tags.forEach(function (tag) { %><span class="post-tag portfolio-tag">#<%= tag %></span><% }); %>
+                        </span>
+                        <% } %>
+                    </span>
+                    <% } %>
+                    <% if (project.techStacks.length) { %>
+                    <span class="portfolio-techs">
+                        <% project.techStacks.forEach(function (tech) { %><span class="portfolio-term">[<%= tech %>]</span><% }); %>
+                    </span>
+                    <% } %>
+                </div>
+                <% } %>
+            </header>
+
+            <% if (project.summary) { %>
+            <div class="post-excerpt">
+                <span><%= project.summary %></span>
+            </div>
+            <% } %>
+
+            <div class="portfolio-actions">
+                <a data-pjax class="portfolio-action button inline" href="<%= url_for(project.path) %>" data-i18n="page.portfolio.detail"><%= __('page.portfolio.detail') %></a>
+                <% if (project.repoUrl) { %>
+                <a class="portfolio-action button inline" href="<%= project.repoUrl %>" target="_blank"
+                   rel="noopener noreferrer" data-i18n="page.portfolio.repository"><%= __('page.portfolio.repository') %></a>
+                <% } %>
+                <% if (project.demoUrl) { %>
+                <a class="portfolio-action button inline" href="<%= project.demoUrl %>" target="_blank"
+                   rel="noopener noreferrer" data-i18n="page.portfolio.demo"><%= __('page.portfolio.demo') %></a>
+                <% } %>
+            </div>
+        </article>
+        <% }); %>
+    </section>
+    <% } %>
+
+    <section class="post-content">
+        <% if (!terminalProjectItems.length) { %>
+        <p class="portfolio-empty" data-i18n="page.portfolio.empty"><%= __('page.portfolio.empty') %></p>
+        <% } %>
+    </section>
+
+    <%- partial('_partial/pagination') %>
+</article>

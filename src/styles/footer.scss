@@ -1,0 +1,118 @@
+@use "variables" as *;
+
+.footer {
+  padding: calc(var(--size-theme-font) * 1.25) 0;
+  flex-grow: 0;
+  opacity: 0.65;
+  position: relative;
+  margin-top: auto;
+
+  &-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: calc(var(--size-theme-font) * 1.25);
+    max-width: calc(var(--size-theme-font) * 75);
+    margin: 0 auto;
+    gap: calc(var(--size-theme-font) * 0.75);
+
+    a {
+      color: inherit;
+    }
+  }
+
+  &-copyright-engine {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-size: calc(var(--size-theme-font) * 0.9);
+    line-height: 1.5;
+
+    span,
+    a {
+      white-space: nowrap;
+    }
+  }
+
+  &-copyright-site {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--size-theme-font) * 0.625);
+    flex-wrap: wrap;
+    font-size: calc(var(--size-theme-font) * 0.9);
+    line-height: 1.5;
+  }
+
+  &-user {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  &-icp p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--size-theme-font) * 0.625);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &-icp a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &-icp-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    vertical-align: middle;
+  }
+
+  @media (max-width: 768px) {
+    &-inner {
+      padding: calc(var(--size-theme-font) * 0.9375) calc(var(--size-theme-font) * 0.625);
+      gap: calc(var(--size-theme-font) * 0.625);
+    }
+
+    &-copyright-engine {
+      font-size: calc(var(--size-theme-font) * 0.8125);
+      line-height: 1.6;
+    }
+
+    &-copyright-site {
+      flex-direction: column;
+      gap: calc(var(--size-theme-font) * 0.5);
+      font-size: calc(var(--size-theme-font) * 0.8125);
+    }
+
+    &-icp p {
+      flex-direction: column;
+      gap: calc(var(--size-theme-font) * 0.3125);
+    }
+  }
+
+  @media (max-width: 480px) {
+    &-inner {
+      padding: calc(var(--size-theme-font) * 0.75) calc(var(--size-theme-font) * 0.5);
+    }
+
+    &-copyright-engine,
+    &-copyright-site {
+      font-size: calc(var(--size-theme-font) * 0.75);
+    }
+
+    &-copyright-engine {
+      span,
+      a {
+        white-space: normal;
+      }
+    }
+  }
+}

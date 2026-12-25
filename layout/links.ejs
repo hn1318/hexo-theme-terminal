@@ -1,0 +1,148 @@
+<%
+const terminalLinksConfig = theme.links_page || {};
+const terminalLinkGroups = page.groups || [];
+const terminalApply = terminalLinksConfig.apply || {};
+const terminalApplyEnabled = terminalApply.enable === true && !!terminalApply.action;
+const terminalApplyCaptcha = terminalApply.captcha || {};
+const terminalApplyHasCaptcha = !!(terminalApplyCaptcha.image_url);
+const terminalApplySuccess = terminalApply.success_message || __('page.links.apply.success');
+const terminalApplyError = terminalApply.error_message || __('page.links.apply.error');
+%><article class="post">
+    <header>
+        <h1 class="post-title"><% if (terminalLinksConfig.title) { %><%= terminalLinksConfig.title %><% } else { %><span data-i18n="page.links.title"><%= __('page.links.title') %></span><% } %></h1>
+    </header>
+    <% terminalLinkGroups.forEach(function (group) { %>
+    <section class="post-content link-section">
+        <div class="link-section-header">
+            <h2><% if (group.name) { %><%= group.name %><% } else { %><span data-i18n="page.links.title"><%= __('page.links.title') %></span><% } %></h2>
+        </div>
+        <table class="link-table">
+            <tbody>
+            <% group.links.forEach(function (link) { %>
+            <tr>
+                <td>
+                    <a href="<%= link.url %>" target="_blank" rel="noopener noreferrer" class="link-item">
+                        <div class="link-container">
+                            <div class="link-logo-wrap">
+                                <% if (link.logo) { %>
+                                <img class="link-logo" src="<%= url_for(link.logo) %>"
+                                     alt="<%= link.name %>" loading="lazy">
+                                <% } else { %>
+                                <span class="link-logo link-logo-empty" aria-hidden="true">::</span>
+                                <% } %>
+                            </div>
+                            <div class="link-content">
+                                <div class="link-title">
+                                    <span class="link-name"><%= link.name %></span>
+                                    <span class="link-url">(<%= link.url %>)</span>
+                                </div>
+                                <div class="link-description"><%= link.description %></div>
+                            </div>
+                        </div>
+                    </a>
+                </td>
+            </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </section>
+    <% }); %>
+    <% if (terminalApplyEnabled) { %>
+    <section id="plugin-links-apply-section"
+             class="post-content link-section link-apply-section"
+             data-success-message="<%= terminalApplySuccess %>"
+             data-error-message="<%= terminalApplyError %>"
+             <% if (terminalApplyHasCaptcha) { %>data-captcha-expire-seconds="<%= terminalApplyCaptcha.expire_seconds || 300 %>"
+             data-captcha-refresh-url="<%= url_for(terminalApplyCaptcha.refresh_url || terminalApplyCaptcha.image_url) %>"<% } %>>
+        <div class="link-section-header">
+            <h2 data-i18n="page.links.apply.title"><%= __('page.links.apply.title') %></h2>
+        </div>
+        <div id="link-application-message" class="link-apply-message" hidden></div>
+        <form id="link-application-form"
+              method="<%= terminalApply.method || 'POST' %>"
+              action="<%= terminalApply.action %>">
+            <div class="link-apply-grid">
+                <div class="link-apply-item">
+                    <label for="link-url">
+                        <span data-i18n="page.links.apply.field.url"><%= __('page.links.apply.field.url') %></span>
+                        <em class="link-required">*</em>
+                    </label>
+                    <input id="link-url" name="url" type="url" required placeholder="https://">
+                </div>
+                <div class="link-apply-item">
+                    <label for="link-displayName">
+                        <span data-i18n="page.links.apply.field.displayName"><%= __('page.links.apply.field.displayName') %></span>
+                        <em class="link-required">*</em>
+                    </label>
+                    <input id="link-displayName" name="displayName" type="text" required>
+                </div>
+                <div class="link-apply-item">
+                    <label for="link-logo">
+                        <span data-i18n="page.links.apply.field.logo"><%= __('page.links.apply.field.logo') %></span>
+                    </label>
+                    <input id="link-logo" name="logo" type="url" placeholder="https://">
+                </div>
+                <div class="link-apply-item">
+                    <label for="link-email">
+                        <span data-i18n="page.links.apply.field.email"><%= __('page.links.apply.field.email') %></span>
+                    </label>
+                    <input id="link-email" name="email" type="email">
+                </div>
+                <div class="link-apply-item link-apply-item-full">
+                    <label for="link-description">
+                        <span data-i18n="page.links.apply.field.description"><%= __('page.links.apply.field.description') %></span>
+                    </label>
+                    <textarea id="link-description" name="description" rows="2"></textarea>
+                </div>
+                <div class="link-apply-item link-apply-item-full">
+                    <label for="link-feedUrls">
+                        <span data-i18n="page.links.apply.field.feedUrls"><%= __('page.links.apply.field.feedUrls') %></span>
+                    </label>
+                    <textarea id="link-feedUrls" name="feedUrls" rows="2"
+                              placeholder="<%= __('page.links.apply.field.feedUrls.placeholder') %>"
+                              data-i18n-placeholder="page.links.apply.field.feedUrls.placeholder"></textarea>
+                </div>
+                <div class="link-apply-item">
+                    <label for="link-backlink">
+                        <span data-i18n="page.links.apply.field.backlink"><%= __('page.links.apply.field.backlink') %></span>
+                    </label>
+                    <input id="link-backlink" name="backlink" type="url" placeholder="https://">
+                </div>
+                <% if (terminalApplyHasCaptcha) { %>
+                <div class="link-apply-item link-apply-captcha">
+                    <label for="link-captchaCode">
+                        <span data-i18n="page.links.apply.field.captcha"><%= __('page.links.apply.field.captcha') %></span>
+                        <em class="link-required">*</em>
+                    </label>
+                    <div class="captcha-row">
+                        <input id="link-captchaCode" name="captchaCode" type="text" required minlength="5"
+                               maxlength="5" autocomplete="off">
+                        <div class="captcha-img-wrapper">
+                            <img id="link-application-captcha" class="not-gallery"
+                                 src="<%= url_for(terminalApplyCaptcha.image_url) %>"
+                                 alt="<%= __('page.links.apply.field.captcha.alt') %>"
+                                 data-i18n-alt="page.links.apply.field.captcha.alt"
+                                 title="<%= __('page.links.apply.field.captcha.title') %>"
+                                 data-i18n-title="page.links.apply.field.captcha.title"
+                                 data-link-apply-action="refresh-captcha" width="140" height="40">
+                            <div id="captcha-expired-overlay"
+                                 class="captcha-expired"
+                                 data-link-apply-action="refresh-captcha"
+                                 title="<%= __('page.links.apply.field.captcha.title') %>"
+                                 data-i18n-title="page.links.apply.field.captcha.title">
+                                <span data-i18n="page.links.apply.field.captcha.expired"><%= __('page.links.apply.field.captcha.expired') %></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+                <div class="link-apply-item link-apply-item-submit">
+                    <button type="submit" class="link-apply-submit-btn">
+                        <span data-i18n="page.links.apply.submit"><%= __('page.links.apply.submit') %></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </section>
+    <% } %>
+</article>

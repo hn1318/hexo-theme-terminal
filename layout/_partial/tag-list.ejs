@@ -1,0 +1,6 @@
+<% if (show && post.tags && post.tags.length) { %>
+<span class="post-tags"><% post.tags.forEach(function (tag) { %><span class="post-tag"><a data-pjax
+        href="<%= url_for(tag.path) %>"
+        title="<%= tag.name %>">#<%= tag.name %></a>
+</span><% }); %></span>
+<% } %>

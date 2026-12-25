@@ -1,0 +1,17 @@
+<%
+const terminalTagsTitle = theme.tags_page && theme.tags_page.title_s;
+%><article class="post">
+    <header>
+        <h1 class="post-title"><% if (terminalTagsTitle) { %><%= terminalTagsTitle %><% } else { %><span data-i18n="page.tags.title"><%= __('page.tags.title') %></span><% } %></h1>
+    </header>
+    <div class="post-content">
+        <ul>
+            <% site.tags.sort('name').forEach(function (tag) { %>
+            <li>
+                <a data-pjax href="<%= url_for(tag.path) %>"><%= tag.name %></a>
+                <span> [<%= tag.length || 0 %>]</span>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+</article>

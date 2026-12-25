@@ -1,0 +1,94 @@
+<%
+const terminalProject = page.project || {};
+const terminalProjectHtml = page.projectContentHtml || terminalProject.contentHtml || '';
+const terminalHasCover = !!terminalProject.cover;
+const terminalHasRepoUrl = !!terminalProject.repoUrl;
+const terminalHasDemoUrl = !!terminalProject.demoUrl;
+const terminalHasDocsUrl = !!terminalProject.docsUrl;
+const terminalHasSummary = !!terminalProject.summary;
+const terminalHasLinks = terminalHasRepoUrl || terminalHasDemoUrl || terminalHasDocsUrl;
+const terminalHasMeta = terminalProject.featured || terminalProject.platformLabel || terminalProject.typeLabel || (terminalProject.tags && terminalProject.tags.length) || (terminalProject.techStacks && terminalProject.techStacks.length);
+const terminalHasMetaLine = terminalProject.featured || terminalProject.platformLabel || terminalProject.typeLabel || (terminalProject.tags && terminalProject.tags.length);
+const terminalHasMetaGroup = terminalProject.featured || terminalProject.platformLabel || terminalProject.typeLabel;
+%><article class="post portfolio-detail-post">
+    <header>
+        <h1 class="post-title"><%= terminalProject.title %></h1>
+        <% if (terminalHasMeta) { %>
+        <div class="post-meta portfolio-meta">
+            <% if (terminalHasMetaLine) { %>
+            <span class="post-meta portfolio-meta-line">
+                <% if (terminalHasMetaGroup) { %>
+                <span class="portfolio-meta-group">
+                    <% if (terminalProject.featured) { %><span data-i18n="page.portfolio.featured"><%= __('page.portfolio.featured') %></span><% } %>
+                    <% if (terminalProject.platformLabel) { %><span class="portfolio-card-label">[<%= terminalProject.platformLabel %>]</span><% } %>
+                    <% if (terminalProject.typeLabel) { %><span class="portfolio-card-label">[<%= terminalProject.typeLabel %>]</span><% } %>
+                </span>
+                <% } %>
+                <% if (terminalProject.tags && terminalProject.tags.length) { %>
+                <span class="portfolio-meta-group post-tags portfolio-tags">
+                    <% terminalProject.tags.forEach(function (tag) { %><span class="post-tag portfolio-tag">#<%= tag %></span><% }); %>
+                </span>
+                <% } %>
+            </span>
+            <% } %>
+            <% if (terminalProject.techStacks && terminalProject.techStacks.length) { %>
+            <span class="portfolio-techs">
+                <% terminalProject.techStacks.forEach(function (tech) { %><span class="portfolio-term">[<%= tech %>]</span><% }); %>
+            </span>
+            <% } %>
+        </div>
+        <% } %>
+    </header>
+
+    <section class="post-content portfolio-detail">
+        <% if (terminalHasCover) { %>
+        <img src="<%= url_for(terminalProject.cover) %>" alt="<%= terminalProject.title %>" class="portfolio-detail-cover"/>
+        <% } %>
+
+        <% if (terminalHasSummary) { %>
+        <blockquote class="portfolio-detail-summary"><%= terminalProject.summary %></blockquote>
+        <% } %>
+
+        <% if (terminalHasLinks) { %>
+        <section class="portfolio-detail-section portfolio-detail-links">
+            <h2 data-i18n="page.portfolio.links"><%= __('page.portfolio.links') %></h2>
+            <ul class="portfolio-link-list">
+                <% if (terminalHasRepoUrl) { %>
+                <li class="portfolio-link-row">
+                    <a class="portfolio-action button inline" href="<%= terminalProject.repoUrl %>" target="_blank"
+                       rel="noopener noreferrer" data-i18n="page.portfolio.repository"><%= __('page.portfolio.repository') %></a>
+                    <span class="portfolio-link-url"><%= terminalProject.repoUrl %></span>
+                </li>
+                <% } %>
+                <% if (terminalHasDemoUrl) { %>
+                <li class="portfolio-link-row">
+                    <a class="portfolio-action button inline" href="<%= terminalProject.demoUrl %>" target="_blank"
+                       rel="noopener noreferrer" data-i18n="page.portfolio.demo"><%= __('page.portfolio.demo') %></a>
+                    <span class="portfolio-link-url"><%= terminalProject.demoUrl %></span>
+                </li>
+                <% } %>
+                <% if (terminalHasDocsUrl) { %>
+                <li class="portfolio-link-row">
+                    <a class="portfolio-action button inline" href="<%= terminalProject.docsUrl %>" target="_blank"
+                       rel="noopener noreferrer" data-i18n="page.portfolio.docs"><%= __('page.portfolio.docs') %></a>
+                    <span class="portfolio-link-url"><%= terminalProject.docsUrl %></span>
+                </li>
+                <% } %>
+            </ul>
+        </section>
+        <% } %>
+
+        <% if (terminalProjectHtml) { %>
+        <section class="portfolio-detail-section">
+            <h2 data-i18n="page.portfolio.content"><%= __('page.portfolio.content') %></h2>
+            <div class="portfolio-detail-content post-body"><%- terminalProjectHtml %></div>
+        </section>
+        <% } %>
+
+        <div class="portfolio-detail-nav">
+            <a data-pjax class="button inline portfolio-detail-back" href="<%= url_for('/portfolio/') %>">
+                <span>&lt; <span data-i18n="page.portfolio.back"><%= __('page.portfolio.back') %></span></span>
+            </a>
+        </div>
+    </section>
+</article>

@@ -1,0 +1,57 @@
+<%
+const terminalLang = terminal_page_lang();
+const terminalBodyLayout = theme.layout.fullscreen_layout ? 'fullscreen' : 'normal';
+const terminalTableFullWidth = theme.layout.table_full_width ? 'true' : 'false';
+const terminalContainerStyle = (!theme.layout.fullscreen_layout && theme.layout.max_width)
+    ? `max-width:${theme.layout.max_width}`
+    : '';
+const terminalSearchEnabled = terminal_search_enabled();
+const terminalMetaDescription = page.description || (page.__post ? terminal_excerpt(page) : '') || config.description || '';
+const terminalKeywords = Array.isArray(config.keywords) ? config.keywords.join(', ') : (config.keywords || '');
+const terminalCustomCss = (theme.advanced && theme.advanced.custom) || '';
+%><!DOCTYPE html>
+<html lang="<%= terminalLang %>" data-theme-mode="system" data-pixel-style="false">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title><%= terminal_document_title(page) %></title>
+    <% if (theme.favicon) { %><link rel="icon" href="<%= url_for(theme.favicon) %>"/><% } %>
+    <% if (terminalMetaDescription) { %><meta name="description" content="<%= terminalMetaDescription %>"/><% } %>
+    <% if (terminalKeywords) { %><meta name="keywords" content="<%= terminalKeywords %>"/><% } %>
+    <% if (config.author) { %><meta name="author" content="<%= config.author %>"/><% } %>
+    <meta name="generator" content="Hexo"/>
+    <% if (theme.sns && theme.sns.rss) { %><link rel="alternate" type="application/rss+xml" title="<%= config.title %>" href="<%= url_for('/rss.xml') %>"/><% } %>
+    <%- partial('_partial/theme-preferences') %>
+    <link data-no-pjax rel="stylesheet" href="<%= terminal_asset('main.css') %>"/>
+    <script data-no-pjax type="module" src="<%= terminal_asset('main.js') %>"></script>
+    <% if (theme.general.pjax_enable) { %>
+    <script data-no-pjax type="module" src="<%= terminal_asset('libs/pjax.js') %>"></script>
+    <% } %>
+    <%- terminal_layout_styles() %>
+    <% if (terminalCustomCss) { %>
+    <style id="terminal-custom-css" data-no-pjax>
+<%- terminalCustomCss %>
+    </style>
+    <% } %>
+</head>
+
+<body data-layout-mode="<%= terminalBodyLayout %>" data-table-full-width="<%= terminalTableFullWidth %>">
+<div class="wrapper">
+    <div class="container"<% if (terminalContainerStyle) { %> style="<%= terminalContainerStyle %>"<% } %>>
+        <header class="header">
+            <%- partial('_partial/header') %>
+        </header>
+        <main class="content">
+            <%- body %>
+        </main>
+    </div>
+    <footer class="footer">
+        <%- partial('_partial/footer') %>
+    </footer>
+    <div class="ex-pjax" hidden></div>
+</div>
+<% if (terminalSearchEnabled) { %>
+<%- partial('_partial/search-modal') %>
+<% } %>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<div class="footer-inner">
+    <div class="footer-copyright-engine">
+        <span>Powered by</span>
+        <span>&nbsp;</span>
+        <span>
+            <a target="_blank" rel="noopener noreferrer" href="https://hexo.io/">Hexo</a>
+        </span>
+        <span>&nbsp;::&nbsp;</span>
+        <span>Theme</span>
+        <span>&nbsp;</span>
+        <a target="_blank" rel="noopener noreferrer" href="https://github.com/hn1318/hexo-theme-terminal">Terminal</a>
+    </div>
+    <div class="footer-copyright-site">
+        <div class="footer-user">
+            <span>©&nbsp;</span>
+            <span><%= new Date().getFullYear() %></span>
+            <span>&nbsp;</span>
+            <span><%= config.title %></span>
+        </div>
+        <div class="footer-icp">
+            <p>
+                <% if (theme.icp && theme.icp.icp_text) { %>
+                <span>
+                    <a target="_blank" rel="noopener noreferrer"
+                       href="<%= theme.icp.icp_link || 'https://beian.miit.gov.cn/' %>"><% if (theme.icp.icp_icon) { %><img class="footer-icp-icon" src="<%- url_for(theme.icp.icp_icon) %>" alt="工信部备案图标" width="16" height="16"><% } %><span><%= theme.icp.icp_text %></span></a>
+                </span>
+                <% } %>
+                <% if (theme.icp && theme.icp.filing_text) { %>
+                <span>
+                    <a target="_blank" rel="noopener noreferrer"
+                       href="<%= theme.icp.filing_link || 'https://www.beian.gov.cn/' %>"><%= theme.icp.filing_text %></a>
+                </span>
+                <% } %>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+<nav class="pagination">
+    <div class="pagination-title">
+        <span class="pagination-title-h" data-i18n="page.post.pagination"><%= __('page.post.pagination') %></span>
+        <hr/>
+    </div>
+    <div class="pagination-buttons">
+        <% if (page.prev) { %>
+        <span>
+            <a data-pjax href="<%= url_for(page.prev.path) %>" class="button prev inline">
+                <span class="button-text">&lt; <%= page.prev.title %></span>
+            </a>
+        </span>
+        <% } %>
+        <% if (page.next) { %>
+        <span>
+            <a data-pjax href="<%= url_for(page.next.path) %>" class="button next inline">
+                <span class="button-text"><%= page.next.title %> &gt;</span>
+            </a>
+        </span>
+        <% } %>
+    </div>
+</nav>
